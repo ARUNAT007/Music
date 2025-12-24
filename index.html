@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Music Player</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+  background:#0f0f0f;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+}
+
+/* ===== CENTER BOX ===== */
+.player-box{
+  width:min(90vw,760px);
+  height:min(90vh,460px);
+  background:#181818;
+  border-radius:16px;
+  display:flex;
+  overflow:hidden;
+  box-shadow:0 25px 60px rgba(0,0,0,.75);
+}
+
+/* ===== LEFT PLAYER ===== */
+.player{
+  width:300px;
+  padding:16px;
+  border-right:1px solid #222;
+  display:flex;
+  flex-direction:column;
+}
+
+.album{
+  height:180px;
+  border-radius:12px;
+  background:url("https://picsum.photos/300?random=10") center/cover;
+  margin-bottom:14px;
+  transition:.5s;
+}
+
+#play:checked ~ .player .album{
+  transform:scale(1.04);
+}
+
+.title{
+  font-size:16px;
+  text-align:center;
+}
+.artist{
+  font-size:12px;
+  text-align:center;
+  color:#b3b3b3;
+  margin-top:4px;
+}
+
+/* ===== PROGRESS ===== */
+.progress{
+  height:4px;
+  background:#333;
+  border-radius:4px;
+  margin:14px 0;
+  overflow:hidden;
+}
+.bar{
+  height:100%;
+  width:35%;
+  background:#1DB954;
+  transition:.5s;
+}
+
+/* ===== CONTROLS ===== */
+.controls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+}
+
+input[type=checkbox],
+input[type=radio]{display:none;}
+
+.play-btn{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  background:#1DB954;
+  position:relative;
+  cursor:pointer;
+}
+
+/* play icon */
+.play-btn::before{
+  content:"";
+  position:absolute;
+  left:22px;
+  top:16px;
+  border-left:14px solid #000;
+  border-top:10px solid transparent;
+  border-bottom:10px solid transparent;
+}
+
+/* pause icon */
+.play-btn::after{
+  content:"";
+  position:absolute;
+  left:19px;
+  top:16px;
+  width:16px;
+  height:22px;
+  background:linear-gradient(
+    to right,
+    #000 0 5px,
+    transparent 5px 7px,
+    #000 7px 12px
+  );
+  opacity:0;
+}
+
+#play:checked + label::before{opacity:0;}
+#play:checked + label::after{opacity:1;}
+
+/* ===== EQUALIZER ===== */
+.equalizer{
+  display:flex;
+  justify-content:center;
+  gap:4px;
+  margin-top:14px;
+  height:22px;
+}
+
+.equalizer span{
+  width:4px;
+  background:#1DB954;
+  opacity:.3;
+}
+
+#play:checked ~ .player .equalizer span{
+  animation:wave 1s infinite ease-in-out;
+  opacity:1;
+}
+
+.equalizer span:nth-child(2){animation-delay:.2s;}
+.equalizer span:nth-child(3){animation-delay:.4s;}
+.equalizer span:nth-child(4){animation-delay:.6s;}
+
+@keyframes wave{
+  0%,100%{height:6px}
+  50%{height:22px}
+}
+
+/* ===== PLAYLIST ===== */
+.library{
+  flex:1;
+  padding:12px;
+}
+
+.song{
+  display:flex;
+  align-items:center;
+  padding:6px;
+  cursor:pointer;
+  border-radius:6px;
+}
+
+.song:hover{
+  background:linear-gradient(90deg,#1DB95422,transparent);
+}
+
+.song img{
+  width:40px;
+  height:40px;
+  border-radius:6px;
+  object-fit:cover;
+}
+
+.song-info{
+  flex:1;
+  margin-left:10px;
+}
+
+.song-info h4{font-size:14px;}
+.song-info p{font-size:11px;color:#b3b3b3;}
+
+.time{font-size:11px;color:#aaa;}
+
+input:checked + label{
+  background:#1e1e1e;
+}
+
+/* ===== MINI PLAYER ===== */
+.mini{
+  margin-top:auto;
+  padding:10px;
+  background:#101010;
+  border-radius:10px;
+  font-size:12px;
+  display:flex;
+  justify-content:space-between;
+  color:#b3b3b3;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:650px){
+  .player-box{
+    flex-direction:column;
+    height:auto;
+  }
+  .player{
+    width:100%;
+    border-right:none;
+    border-bottom:1px solid #222;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="player-box">
+
+  <!-- PLAYLIST -->
+  <div class="library">
+    <input type="radio" name="song" checked>
+    <label class="song">
+      <img src="https://picsum.photos/50?1">
+      <div class="song-info">
+        <h4>Yedhetho Penne</h4>
+        <p>G.V. Prakash</p>
+      </div>
+      <span class="time">4:15</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?2">
+      <div class="song-info">
+        <h4>Ambikapathy</h4>
+        <p>A.R. Rahman</p>
+      </div>
+      <span class="time">3:58</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?3">
+      <div class="song-info">
+        <h4>Oh Sala Oh Sala</h4>
+        <p>A.R. Rahman</p>
+      </div>
+      <span class="time">4:22</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?4">
+      <div class="song-info">
+        <h4>Munbe Vaa </h4>
+        <p>Shreya Ghoshal</p>
+      </div>
+      <span class="time">3:59</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?5">
+      <div class="song-info">
+        <h4>New York Nagaram</h4>
+        <p>A.R. Rahman</p>
+      </div>
+      <span class="time">4:10</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?6">
+      <div class="song-info">
+        <h4>Alaipayuthey Kanna</h4>
+        <p>Kalyani Menon</p>
+      </div>
+      <span class="time">4:25</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?7">
+      <div class="song-info">
+        <h4>Hosanna</h4>
+        <p>Vijay Prakash</p>
+      </div>
+      <span class="time">4:22</span>
+    </label>
+
+    <label class="song">
+      <img src="https://picsum.photos/50?8">
+      <div class="song-info">
+        <h4>Thalli Pogathey</h4>
+        <p>Sid Sriram</p>
+      </div>
+      <span class="time">4:22</span>
+    </label>
+  </div>
+
+  <!-- PLAYER -->
+  <input type="checkbox" id="play">
+  <div class="player">
+    <div class="album"></div>
+    <div class="title">Yedhetho Penne</div>
+    <div class="artist">G.V. Prakash Kumar</div>
+
+    <div class="progress"><div class="bar"></div></div>
+
+    <div class="controls">
+      ⏮
+      <label for="play" class="play-btn"></label>
+      ⏭
+    </div>
+
+    <div class="equalizer">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="mini">
+      Mini Player
+      <span>▶</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
